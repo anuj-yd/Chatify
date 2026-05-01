@@ -2,6 +2,10 @@
 
 A full-stack MERN real-time chat app with 30+ features.
 
+## Live Demo
+
+https://chatify-connect.netlify.app/
+
 ---
 
 ## 🛠 Tech Stack
