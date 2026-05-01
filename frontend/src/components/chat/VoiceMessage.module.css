@@ -1,0 +1,91 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 2px;
+  min-width: 200px;
+  max-width: 260px;
+}
+
+/* ── Play button ─────────────────── */
+.playBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.12s, opacity 0.12s;
+  border: none;
+  outline: none;
+}
+.playBtn:hover { transform: scale(1.1); opacity: 0.85; }
+.playBtn:active { transform: scale(0.95); }
+
+/* Outgoing bubble — white button on purple */
+.own .playBtn {
+  background: rgba(255, 255, 255, 0.95);
+  color: #6c63ff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Incoming bubble — purple button on white/dark */
+.other .playBtn {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(108,99,255,0.35);
+}
+
+/* ── Middle: waveform + time ─────── */
+.middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* ── Waveform bars ───────────────── */
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.bar {
+  width: 3px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  transition: background 0.08s;
+}
+
+/* Outgoing (own) */
+.own .bar        { background: rgba(255,255,255,0.35); }
+.own .barFilled  { background: rgba(255,255,255,0.95); }
+
+/* Incoming (other) — adapts to light/dark mode */
+.other .bar       { background: var(--border); }
+.other .barFilled { background: var(--primary); }
+
+/* ── Timestamp ───────────────────── */
+.time {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  line-height: 1;
+}
+.own .time   { color: rgba(255,255,255,0.9); }
+.other .time { color: var(--text-muted); }
+
+.errorMsg { font-size: 12px; color: var(--text-muted, #999); padding: 4px 0; }
+
+@media (max-width: 768px) {
+  .container { padding: 8px 12px; min-width: 180px; max-width: 72vw; }
+  .playBtn { width: 36px !important; height: 36px !important; }
+  .duration { font-size: 11px; }
+}

@@ -1,0 +1,108 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  min-width: 220px;
+  max-width: 300px;
+  transition: opacity 0.15s;
+  margin-bottom: 2px;
+}
+.container:hover { opacity: 0.88; }
+.own   { background: rgba(255,255,255,0.15); }
+.other { background: var(--panel-bg); border: 1px solid var(--border); }
+
+/* Colored square icon — exactly like WhatsApp */
+.iconBox {
+  width: 44px;
+  height: 48px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.abbr {
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+}
+
+.ext {
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* File name + meta */
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+.own .name   { color: white; }
+.other .name { color: var(--text-primary); }
+
+.meta {
+  font-size: 11px;
+  opacity: 0.6;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.own .meta   { color: rgba(255,255,255,0.75); }
+.other .meta { color: var(--text-muted); }
+
+/* Download circle */
+.downloadCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  opacity: 0.7;
+}
+.own .downloadCircle   { color: rgba(255,255,255,0.9); }
+.other .downloadCircle { color: var(--primary); opacity: 1; background: var(--primary-faint); border-color: var(--primary); }
+
+/* After download — grey checkmark */
+.downloaded {
+  background: rgba(255,255,255,0.15) !important;
+  color: rgba(255,255,255,0.6) !important;
+  cursor: default !important;
+  border-color: transparent !important;
+}
+.other .downloaded {
+  background: var(--border) !important;
+  color: var(--text-muted) !important;
+}
+
+@media (max-width: 768px) {
+  .bubble { padding: 10px 12px; border-radius: 14px; }
+  .name { font-size: 13px; }
+  .meta { font-size: 11px; }
+}

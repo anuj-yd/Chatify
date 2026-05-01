@@ -1,0 +1,52 @@
+.sk {
+  background: linear-gradient(90deg,
+    var(--sidebar-hover) 25%,
+    var(--sidebar-bg) 50%,
+    var(--sidebar-hover) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.wrapper { padding: 8px; }
+
+.convItem {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px; border-radius: 10px; margin-bottom: 4px;
+}
+.circle { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+.circleSm { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+.lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.line { height: 10px; border-radius: 6px; }
+.lineLong { width: 70%; }
+.lineShort { width: 45%; opacity: 0.6; }
+
+.msgRow {
+  display: flex; align-items: flex-end; gap: 8px;
+  padding: 4px 16px; margin-bottom: 6px;
+}
+.msgOwn { flex-direction: row-reverse; }
+.bubble {
+  height: 38px; border-radius: 18px;
+  background: var(--border);
+}
+.bubbleOwn { width: 160px; }
+.bubbleOther { width: 200px; }
+
+@media (max-width: 768px) {
+  .item { padding: 11px 10px; }
+  .avatar { width: 46px !important; height: 46px !important; }
+}
+
+.statusRow {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px; margin: 2px 8px;
+  border-radius: 14px;
+}
+.statusCircle { width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0; }
+.statusLabel { padding: 14px 18px 6px; }
+.labelLine { width: 35%; height: 9px; border-radius: 5px; }

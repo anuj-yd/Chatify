@@ -1,0 +1,82 @@
+.chatPage {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.sidebarPane {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--chat-bg);
+  transition: background 0.3s;
+}
+
+/* ── Mobile (≤ 768px) ── */
+@media (max-width: 768px) {
+  .chatPage {
+    position: relative;
+  }
+
+  /* Sidebar takes full width on mobile */
+  .sidebarPane {
+    width: 100vw;
+    min-width: 100vw;
+    position: absolute;
+    top: 0; left: 0;
+    height: 100vh;
+    z-index: 10;
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .sidebarHidden {
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  .sidebarVisible {
+    transform: translateX(0);
+  }
+
+  /* Chat window takes full width on mobile */
+  .main {
+    width: 100vw;
+    min-width: 100vw;
+    position: absolute;
+    top: 0; left: 0;
+    height: 100vh;
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .mainHidden {
+    transform: translateX(100%);
+    pointer-events: none;
+  }
+
+  .mainVisible {
+    transform: translateX(0);
+  }
+}
+
+/* ── Safe area and full height on mobile ── */
+@media (max-width: 768px) {
+  .chatPage {
+    height: 100dvh;
+    height: -webkit-fill-available;
+  }
+  .sidebarPane {
+    height: 100dvh;
+    height: -webkit-fill-available;
+  }
+  .main {
+    height: 100dvh;
+    height: -webkit-fill-available;
+  }
+}

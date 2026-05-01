@@ -1,0 +1,112 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding: 4px 6px;
+  min-height: 44px;
+}
+
+/* ── Cancel button ── */
+.cancelBtn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #fee2e2; color: var(--danger);
+  display: flex; align-items: center; justify-content: center;
+  border: none; cursor: pointer; flex-shrink: 0;
+  transition: background 0.12s, transform 0.1s;
+}
+.cancelBtn:hover { background: #fecaca; transform: scale(1.05); }
+
+/* ── Recording: red dot ── */
+.dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ef4444; flex-shrink: 0;
+  animation: pulse 1s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+/* ── Timer ── */
+.timer {
+  font-size: 14px; font-weight: 700;
+  color: #ef4444;
+  font-variant-numeric: tabular-nums;
+  min-width: 38px; flex-shrink: 0;
+}
+
+/* ── Animated waveform ── */
+.wave {
+  display: flex; align-items: center; gap: 3px;
+  flex: 1; height: 28px;
+}
+.waveBar {
+  display: block;
+  width: 3px; border-radius: 2px;
+  background: var(--primary);
+  animation: waveAnim 0.8s ease-in-out infinite alternate;
+}
+@keyframes waveAnim {
+  from { height: 4px; opacity: 0.4; }
+  to   { height: 20px; opacity: 1; }
+}
+
+/* ── Stop button ── */
+.stopBtn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 20px;
+  background: #ef4444; color: white;
+  border: none; cursor: pointer; flex-shrink: 0;
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  transition: background 0.12s, transform 0.1s;
+}
+.stopBtn:hover { background: #dc2626; transform: scale(1.03); }
+.stopBtn:active { transform: scale(0.97); }
+
+.stopIcon {
+  width: 12px; height: 12px; border-radius: 2px;
+  background: white; display: block; flex-shrink: 0;
+}
+.stopLabel { line-height: 1; }
+
+/* ── Preview phase ── */
+.previewIcon { font-size: 20px; flex-shrink: 0; }
+.previewTime {
+  font-size: 14px; font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.previewReady {
+  flex: 1; font-size: 12px; color: var(--text-muted); font-style: italic;
+}
+
+.discardBtn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--border); color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  border: none; cursor: pointer; flex-shrink: 0;
+  transition: background 0.12s, color 0.12s;
+}
+.discardBtn:hover { background: #fee2e2; color: var(--danger); }
+
+.sendBtn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 20px;
+  background: var(--primary); color: white;
+  border: none; cursor: pointer; flex-shrink: 0;
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  transition: background 0.12s, transform 0.1s;
+}
+.sendBtn:hover:not(:disabled) { background: var(--primary-dark); transform: scale(1.03); }
+.sendBtn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+@media (max-width: 768px) {
+  .overlay { padding: 0; align-items: flex-end; }
+  .modal {
+    border-radius: 24px 24px 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px 20px max(24px, env(safe-area-inset-bottom)) !important;
+  }
+  .recordBtn { width: 80px !important; height: 80px !important; }
+  .timer { font-size: 36px !important; }
+}

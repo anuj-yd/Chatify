@@ -1,0 +1,364 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.loading {
+  color: var(--sidebar-muted);
+  font-size: 13px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ── My Status ── */
+.myStatus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.15s;
+  margin: 4px 8px;
+}
+.myStatus:hover { background: var(--sidebar-hover); }
+
+.myAvatarWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+}
+
+/* Ring wrapper for my status */
+.myRingWrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px; left: 2px;
+}
+
+/* Green ring when I have a status — bright = fresh, faded = already viewed */
+.myRingActive {
+  outline: 2.5px solid #22c55e;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #22c55e;
+  border-radius: 50%;
+}
+
+/* Faded ring — I have statuses but I've already seen them (I'm the owner) */
+.myRingFaded {
+  outline: 2.5px solid #86efac;
+  outline-offset: 2px;
+  opacity: 0.5;
+  border-radius: 50%;
+}
+
+.myAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.myAvatarFallback {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addBtn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  border: 2px solid var(--sidebar-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+  transition: background 0.15s, transform 0.15s;
+}
+.addBtn:hover { background: var(--primary-dark, #4747b8); transform: scale(1.1); }
+
+/* Large + button — desktop hidden, mobile visible */
+.addBtnLarge {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+  box-shadow: 0 4px 14px rgba(91,91,214,0.45);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.addBtnLarge:hover {
+  background: var(--primary-dark, #4747b8);
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(91,91,214,0.6);
+}
+
+.myInfo { flex: 1; min-width: 0; }
+.myName {
+  color: var(--sidebar-text);
+  font-weight: 600;
+  font-size: 15px;
+}
+.myHint {
+  color: var(--sidebar-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ── Section label ── */
+.sectionLabel {
+  color: var(--sidebar-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 12px 20px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.newBadge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 6px;
+  min-width: 16px;
+  text-align: center;
+  animation: badgePop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes badgePop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ── Friend Status Items ── */
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.15s;
+  margin: 2px 8px;
+}
+.statusItem:hover { background: var(--sidebar-hover); }
+
+
+/* Ring around friend avatar */
+/* .ringWrap {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding: 2px;
+  position: relative;
+} */
+
+/* Unviewed = bright purple ring */
+/* .unviewedRing {
+  background: conic-gradient(var(--primary) 0deg, var(--primary) 360deg);
+  box-shadow: 0 0 0 2px var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+} */
+
+/* Viewed = faded grey ring */
+/* .viewedRing {
+  outline: 2px solid var(--sidebar-muted);
+  outline-offset: 1px;
+  opacity: 0.7;
+} */
+
+/* .avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 2px solid var(--sidebar-bg);
+} */
+
+.ringWrap {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  position: relative;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ✅ NEW GREEN RING */
+.friendRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #25D366; /* WhatsApp green */
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.friendRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+/* 🟢 Unseen (green) */
+.unseen {
+  border: 3px solid #25D366;
+}
+
+/* ⚪ Seen (faded grey) */
+.seen {
+  border: 3px solid #9CA3AF; /* grey */
+  opacity: 0.6;
+}
+/* ////////////////////////// */
+
+.avatarFallback {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--sidebar-bg);
+}
+
+.info { flex: 1; min-width: 0; }
+.name {
+  color: var(--sidebar-text);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.time {
+  color: var(--sidebar-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ── Empty ── */
+.empty {
+  text-align: center;
+  padding: 24px 20px;
+  color: var(--sidebar-muted);
+  font-size: 14px;
+}
+.emptyIcon { font-size: 36px; margin-bottom: 10px; }
+.emptyText {
+  color: var(--sidebar-text);
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.emptyHint {
+  font-size: 12px;
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE — Status list ≤768px
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .container { padding: 6px 0 80px; }
+
+  .myStatus {
+    padding: 12px 16px;
+    margin: 4px 10px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.04);
+    gap: 14px;
+  }
+
+  .myAvatarWrap { width: 58px; height: 58px; }
+  .myRingWrap, .myAvatar, .myAvatarFallback {
+    width: 54px !important;
+    height: 54px !important;
+  }
+  .myAvatarFallback { font-size: 20px !important; }
+
+  .myName { font-size: 16px !important; }
+  .myHint { font-size: 13px !important; }
+
+  /* Hide small avatar badge on mobile */
+  .addBtn { display: none !important; }
+
+  /* Show large + button on mobile */
+  .addBtnLarge {
+    display: flex !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin-right: 4px;
+  }
+
+  .sectionLabel {
+    padding: 14px 18px 6px !important;
+    font-size: 12px !important;
+  }
+
+  .statusItem {
+    padding: 12px 16px;
+    margin: 2px 10px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+  .statusItem:hover { background: var(--sidebar-hover); }
+
+  .ringWrap, .avatar, .avatarFallback {
+    width: 54px !important;
+    height: 54px !important;
+  }
+  .avatarFallback { font-size: 18px !important; }
+
+  .name { font-size: 15px !important; }
+  .time { font-size: 12px !important; }
+}

@@ -1,0 +1,159 @@
+.authPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0e1621;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(91,91,214,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(59,130,246,0.1) 0%, transparent 60%);
+  padding: 20px;
+}
+
+.authCard {
+  background: #17212b;
+  border-radius: 20px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.06);
+  animation: fadeSlideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Logo */
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.logoMark {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: linear-gradient(135deg, #5b5bd6, #7b7ff5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 14px rgba(91,91,214,0.4);
+}
+.logo h1 {
+  font-size: 26px; font-weight: 800;
+  color: #e8f1f8;
+  letter-spacing: -0.5px;
+}
+.subtitle { color: #5c7a9a; margin-bottom: 32px; font-size: 14px; }
+
+/* Form */
+.form { display: flex; flex-direction: column; gap: 18px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 12.5px; font-weight: 600;
+  color: #8babc7; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.field input {
+  background: #0e1621;
+  border: 1.5px solid #253545;
+  border-radius: 10px; padding: 11px 14px;
+  font-family: inherit; font-size: 14px; color: #e8f1f8;
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+.field input:focus {
+  border-color: #5b5bd6;
+  box-shadow: 0 0 0 3px rgba(91,91,214,0.18);
+}
+.field input::placeholder { color: #4d6478; }
+
+/* Password strength bar */
+.strengthBar {
+  height: 3px; border-radius: 2px;
+  background: #253545; margin-top: 4px;
+  overflow: hidden;
+}
+.strengthFill {
+  height: 100%; border-radius: 2px;
+  transition: width 0.3s, background 0.3s;
+}
+.strengthLabel {
+  font-size: 11px; margin-top: 3px; font-weight: 600;
+}
+
+/* Submit button */
+.submitBtn {
+  width: 100%; padding: 13px;
+  font-size: 15px; font-weight: 700;
+  border-radius: 12px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #5b5bd6, #7b7ff5);
+  color: white; font-family: inherit;
+  box-shadow: 0 4px 14px rgba(91,91,214,0.4);
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  margin-top: 4px;
+}
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(91,91,214,0.5);
+}
+.submitBtn:active:not(:disabled) { transform: scale(0.98); }
+.submitBtn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Divider */
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  color: #4d6478; font-size: 12px; margin: 4px 0;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: #253545;
+}
+
+/* Switch */
+.switchAuth { text-align: center; margin-top: 22px; color: #5c7a9a; font-size: 13px; }
+.switchAuth a { color: #7b7ff5; font-weight: 600; }
+.switchAuth a:hover { text-decoration: underline; }
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .authCard {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .logo h1 {
+    font-size: 22px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE — Auth pages ≤768px
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .authPage {
+    padding: 0 !important;
+    align-items: stretch !important;
+  }
+
+  .authCard {
+    border-radius: 0 !important;
+    min-height: 100dvh !important;
+    max-width: 100% !important;
+    padding: 40px 24px !important;
+    padding-top: max(40px, env(safe-area-inset-top)) !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  .logo h1 { font-size: 24px !important; }
+  .subtitle { font-size: 14px !important; margin-bottom: 24px !important; }
+
+  .field input {
+    height: 52px !important;
+    font-size: 16px !important;
+    border-radius: 14px !important;
+    padding: 0 16px !important;
+  }
+
+  .submitBtn {
+    height: 52px !important;
+    font-size: 16px !important;
+    border-radius: 14px !important;
+  }
+
+  .form { gap: 14px !important; }
+}

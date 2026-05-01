@@ -1,0 +1,40 @@
+.preview {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.preview:hover { opacity: 0.85; }
+
+.previewOwn {
+  background: rgba(255,255,255,0.15);
+  border-left: 3px solid rgba(255,255,255,0.5);
+}
+
+.previewOther {
+  background: var(--primary-faint);
+  border-left: 3px solid var(--primary);
+}
+
+.previewDomain {
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+
+.previewUrl {
+  font-size: 11px;
+  opacity: 0.65;
+  word-break: break-all;
+}
+
+@media (max-width: 768px) {
+  .preview { border-radius: 10px; }
+  .title { font-size: 13px; }
+  .desc { font-size: 12px; }
+}

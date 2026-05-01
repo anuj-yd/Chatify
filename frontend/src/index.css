@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ═══════════════════════════════════════════════
+   LIGHT MODE — Clean, WhatsApp-inspired, professional
+═══════════════════════════════════════════════ */
+:root {
+  /* Brand */
+  --primary:       #5b5bd6;
+  --primary-light: #7c7de8;
+  --primary-dark:  #4747b8;
+  --primary-faint: #eeeeff;
+  --primary-glow:  rgba(91,91,214,0.18);
+
+  /* Sidebar — deep navy like Telegram/Discord */
+  --sidebar-bg:     #17212b;
+  --sidebar-hover:  #202d3b;
+  --sidebar-active: #2b5278;
+  --sidebar-text:   #ffffff;
+  --sidebar-muted:  #9ab5cf;
+  --sidebar-border: rgba(255,255,255,0.08);
+
+  /* Chat area */
+  --chat-bg:           #dae5ed;
+  --chat-pattern:      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2399aab5' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --chat-pattern-size: 60px 60px;
+
+  /* Panels — slightly warm white */
+  --panel-bg:     #f7f8f9;
+  --panel-border: #e8eaed;
+
+  /* Message bubbles */
+  --msg-out-bg:     #5b5bd6;
+  --msg-out-text:   #ffffff;
+  --msg-in-bg:      #ffffff;
+  --msg-in-text:    #111827;
+  --msg-in-border:  #e8eaed;
+  --msg-in-shadow:  0 1px 2px rgba(0,0,0,0.08);
+
+  /* Inputs */
+  --input-bg:    #ffffff;
+  --input-border:#d1d5db;
+  --input-focus: #5b5bd6;
+
+  /* Text */
+  --text-primary:   #111827;
+  --text-secondary: #4b5563;
+  --text-muted:     #9ca3af;
+
+  /* Borders */
+  --border:       #e5e7eb;
+  --border-light: #f3f4f6;
+
+  /* Status */
+  --success: #10b981;
+  --danger:  #ef4444;
+  --warning: #f59e0b;
+  --info:    #3b82f6;
+
+  /* Radii */
+  --radius:    14px;
+  --radius-sm: 8px;
+  --radius-lg: 22px;
+
+  /* Shadows — more natural, less purple */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+}
+
+/* ═══════════════════════════════════════════════
+   DARK MODE — Telegram-style deep dark, professional
+═══════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --primary:       #7b7ff5;
+  --primary-light: #9b9fff;
+  --primary-dark:  #5b5bd6;
+  --primary-faint: #1a1b35;
+  --primary-glow:  rgba(123,127,245,0.18);
+
+  /* Sidebar — very deep, almost black-blue like Telegram */
+  --sidebar-bg:     #0a0e17;
+  --sidebar-hover:  #111827;
+  --sidebar-active: #1e3a5f;
+  --sidebar-text:   #e2eaf4;
+  --sidebar-muted:  #7a9ab8;
+  --sidebar-border: rgba(255,255,255,0.05);
+
+  /* Chat area — dark blue-grey */
+  --chat-bg:           #121c27;
+  --chat-pattern:      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --chat-pattern-size: 60px 60px;
+
+  /* Panels — header, input area */
+  --panel-bg:     #0f1923;
+  --panel-border: #1a2535;
+
+  /* Messages */
+  --msg-out-bg:    #5b5bd6;
+  --msg-out-text:  #ffffff;
+  --msg-in-bg:     #1a2535;
+  --msg-in-text:   #d4dfe8;
+  --msg-in-border: #1f3045;
+  --msg-in-shadow: 0 1px 2px rgba(0,0,0,0.4);
+
+  /* Input */
+  --input-bg:    #111827;
+  --input-border:#1e2d40;
+  --input-focus: #7b7ff5;
+
+  /* Text */
+  --text-primary:   #e8f1f8;
+  --text-secondary: #8babc7;
+  --text-muted:     #4a6480;
+
+  /* Borders */
+  --border:       #1a2535;
+  --border-light: #0f1923;
+
+  --success: #34d399;
+  --danger:  #f87171;
+  --warning: #fbbf24;
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.5);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.5);
+}
+
+/* ═══════════════════════════════════════════════
+   BASE STYLES
+═══════════════════════════════════════════════ */
+html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--chat-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* Smooth scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgba(91,91,214,0.2) transparent; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(91,91,214,0.25); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(91,91,214,0.45); }
+
+/* ═══════════════════════════════════════════════
+   TWEMOJI — Load Twitter emoji set via CDN for
+   consistent cross-platform emoji rendering
+═══════════════════════════════════════════════ */
+.emoji, .twemoji {
+  display: inline-block;
+  width: 1.2em; height: 1.2em;
+  vertical-align: -0.2em;
+}
+
+/* ═══════════════════════════════════════════════
+   AVATAR — Perfect circle, always
+═══════════════════════════════════════════════ */
+.avatar-wrapper { position: relative; display: inline-block; flex-shrink: 0; }
+
+.avatar {
+  border-radius: 50%;
+  background: var(--primary-faint);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary); font-weight: 700;
+  overflow: hidden; flex-shrink: 0;
+  aspect-ratio: 1/1; position: relative;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.06);
+  transition: transform 0.15s;
+}
+.avatar img {
+  position: absolute; inset: 0;
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; border-radius: 50% !important; display: block;
+}
+
+/* Online indicator */
+.online-dot {
+  position: absolute; bottom: 0; right: 0;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--success);
+  border: 2px solid var(--panel-bg);
+  box-shadow: 0 0 0 1px rgba(16,185,129,0.3);
+}
+
+/* ═══════════════════════════════════════════════
+   BUTTONS & INPUTS
+═══════════════════════════════════════════════ */
+button { outline: none; border: none; background: none; font-family: inherit; }
+button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+a { color: inherit; text-decoration: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 18px; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s cubic-bezier(0.34,1.56,0.64,1);
+  border: none; outline: none;
+}
+.btn:active { transform: scale(0.97) !important; }
+
+.btn-primary {
+  background: var(--primary); color: white;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+
+.input-field {
+  width: 100%;
+  background: var(--input-bg); border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+  font-family: inherit; font-size: 14px; color: var(--text-primary);
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input-field:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+.input-field::placeholder { color: var(--text-muted); }
+.input-field:disabled { opacity: 0.6; cursor: not-allowed; background: var(--border-light); }
+
+/* ═══════════════════════════════════════════════
+   MICRO-ANIMATIONS — Spring physics
+═══════════════════════════════════════════════ */
+@keyframes springIn {
+  0%   { opacity: 0; transform: scale(0.8) translateY(8px); }
+  60%  { opacity: 1; transform: scale(1.02) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; } 50% { opacity: 0.5; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ═══════════════════════════════════════════════
+   SKELETON LOADING
+═══════════════════════════════════════════════ */
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--border) 25%,
+    var(--border-light) 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* ═══════════════════════════════════════════════
+   GLOBAL FOCUS & SELECTION
+═══════════════════════════════════════════════ */
+::selection { background: var(--primary); color: white; }
+
+/* ═══════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE — Full redesign for ≤768px
+   Inspired by modern chat apps but with Chatify's own style
+═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+  /* ── Base ── */
+  html, body { overflow: hidden; }
+
+  /* ── Avatar sizes ── */
+  .avatar {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
